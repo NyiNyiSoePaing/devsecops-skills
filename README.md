@@ -50,20 +50,22 @@ the right specialist (plus reviewers for cross-cutting work).
 
 ```
 devsecops-skills/
-├── skills/                        # one folder per skill (source of truth)
-│   ├── _TEMPLATE/SKILL.md         # copy this folder to author a new skill
+├── skills/                        # one folder per skill (source of truth) — 18 skills, all loaded
 │   ├── finops-engineer/
 │   │   ├── SKILL.md               # the skill definition
 │   │   └── references/            # (optional) cloud-specific detail: aws.md, gcp.md, azure.md
 │   ├── kubernetes-engineer/SKILL.md
 │   └── ... (18 skills)
+├── template/SKILL.md              # copy this to author a new skill (kept OUT of skills/ so it isn't loaded)
 ├── index.json                     # machine-readable export of all skills (for adapters)
 ├── adapters/
 │   └── claude-code/               # how skills map to Claude Code
 ├── scripts/
 │   ├── install.sh                 # skills/ → ~/.claude/skills/
 │   └── validate.sh                # validate skill folders
-├── .claude-plugin/plugin.json     # plugin manifest
+├── .claude-plugin/
+│   ├── plugin.json                # plugin manifest
+│   └── marketplace.json           # single-plugin marketplace manifest
 ├── AGENTS.md                      # authoring rules + conventions
 ├── LICENSE
 └── README.md
@@ -115,7 +117,7 @@ devsecops-skills/
 
 ## Adding a skill
 
-1. `cp -R skills/_TEMPLATE skills/<name>` (then rename nothing — the folder name IS the skill name).
+1. `cp -R template skills/<name>` (the folder name IS the skill name).
 2. Edit `skills/<name>/SKILL.md`: frontmatter (`name` must equal the folder name, `description`, `safety-label`) + the body sections.
 3. Add an entry to `index.json`.
 4. `./scripts/validate.sh` then `./scripts/install.sh <name>`.

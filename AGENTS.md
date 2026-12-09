@@ -11,7 +11,8 @@ cloud-specific detail. Adapters + the install script project them into tool-spec
 
 ## Skill format
 
-Every skill is a folder `skills/<name>/` containing a `SKILL.md` (except `_TEMPLATE/`):
+Every folder under `skills/` is a real skill, each containing a `SKILL.md`. The authoring
+template lives at `template/SKILL.md` (kept outside `skills/` so the plugin doesn't load it):
 YAML frontmatter + a Markdown body. **The folder name IS the skill name** (must equal `name:`).
 
 ```markdown
