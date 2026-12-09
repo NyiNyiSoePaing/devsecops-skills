@@ -33,12 +33,20 @@ claude plugin install devsecops-skills@devsecops-skills
 To update, re-run `./scripts/setup.sh` → Claude Code → Update (clean remove → re-add → install,
 since older Claude Code has no `plugin update`), then restart the session.
 
-**Codex / OpenCode / Gemini CLI / Copilot** (anything that reads `AGENTS.md`):
+**Codex** (native skills — Codex reads the *same* `SKILL.md` format, lazy-loaded):
 ```bash
-cp dist/AGENTS.md /path/to/your/project/AGENTS.md
+for d in skills/*/; do cp -R "${d%/}" ~/.codex/skills/; done
 ```
-The tool loads it from that project root. (Regenerate `dist/` with `./scripts/build.sh` if you
-edit skills.)
+Or inside a Codex session, use its built-in **skill-installer** to pull from GitHub:
+`install-skill-from-github.py --repo NyiNyiSoePaing/devsecops-skills --path skills/kubernetes-engineer`.
+This is the best path for Codex — lazy-loaded like the Claude plugin, not a heavy always-on file.
+
+**OpenCode / Gemini CLI / Copilot** (anything that reads `AGENTS.md`):
+```bash
+cp dist/AGENTS.md /path/to/your/project/AGENTS.md    # project-scoped (full, ~15k tok)
+cp dist/AGENTS.lite.md ~/.<tool>/AGENTS.md           # global (router + catalog, ~1.7k tok)
+```
+Regenerate `dist/` with `./scripts/build.sh` if you edit skills.
 
 **ChatGPT / Gemini / DeepSeek** (chat apps / APIs):
 Paste the contents of `dist/devsecops-skills.system.md` into a **ChatGPT Custom GPT** or
