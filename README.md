@@ -23,11 +23,14 @@ claude plugin marketplace add NyiNyiSoePaing/devsecops-skills
 claude plugin install devsecops-skills@devsecops-skills
 ```
 
-**Codex** — native, via its skill-installer (repeat `--path` for more; `--dest DIR` for project-local):
+**Codex** — native, via its skill-installer. `--path` takes one or more skill paths
+(`--dest DIR` for project-local instead of global):
 ```bash
 python3 ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py \
-  --repo NyiNyiSoePaing/devsecops-skills --ref main --path skills/kubernetes-engineer
+  --repo NyiNyiSoePaing/devsecops-skills --ref main \
+  --path skills/devsecops-router skills/kubernetes-engineer skills/terraform-engineer
 ```
+For all 18 at once: `./scripts/setup.sh` → Codex.
 
 **OpenCode / Gemini CLI / Copilot** — anything that reads `AGENTS.md` (generate with `./scripts/build.sh`):
 ```bash
