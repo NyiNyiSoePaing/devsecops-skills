@@ -1,9 +1,10 @@
 # devsecops-skills
 
-My own collection of specialized DevOps / DevSecOps agent skills for AI coding tools
-(Claude Code first; Codex / OpenCode adapters planned). Each skill is a focused
-infrastructure specialist — Terraform, Kubernetes, FinOps, security, CI/CD — authored
-for the stacks I actually run (AWS, GCP/GKE, Azure/AKS, Helm, ArgoCD, Cloudflare).
+My own collection of **18 specialized DevOps / DevSecOps agent skills** for AI coding tools
+(Claude Code first; Codex / OpenCode adapters planned). Each skill is a focused specialist —
+Kubernetes, Terraform, CI/CD, cloud (AWS/Azure/GCP), Cloudflare edge, databases, FinOps,
+security, and web3 — authored for the stacks I actually run, with a `devsecops-router` that
+dispatches a request to the right one.
 
 Skills follow the **Agent Skills** convention: one folder per skill with a `SKILL.md`
 (and optional `references/` for cloud-specific detail).
@@ -19,7 +20,17 @@ Skills follow the **Agent Skills** convention: one folder per skill with a `SKIL
 ```
 
 Claude Code loads skills from `~/.claude/skills/<name>/SKILL.md`. The install script copies
-each skill folder there — **edits in this repo are not live until you re-run install.**
+each skill folder there — **edits in this repo are not live until you re-run install**, and
+new/updated skills are picked up at the start of the next session.
+
+## How it works
+
+Each skill is a focused specialist with a trigger-rich `description` (so Claude selects it for
+the right task) and a `safety-label` (`read-only` / `runs-commands` / `writes-files`). Every
+skill follows the same discipline: **gather real evidence first, name the root cause, state
+the blast radius, and confirm before anything destructive or outward-facing.** For ambiguous
+or cross-domain requests, start with **`devsecops-router`** — it reads the task and routes to
+the right specialist (plus reviewers for cross-cutting work).
 
 ## Layout
 
@@ -31,7 +42,7 @@ devsecops-skills/
 │   │   ├── SKILL.md               # the skill definition
 │   │   └── references/            # (optional) cloud-specific detail: aws.md, gcp.md, azure.md
 │   ├── kubernetes-engineer/SKILL.md
-│   └── ... (10 skills)
+│   └── ... (18 skills)
 ├── index.json                     # machine-readable export of all skills (for adapters)
 ├── adapters/
 │   └── claude-code/               # how skills map to Claude Code
@@ -46,26 +57,47 @@ devsecops-skills/
 
 ## Skills (18)
 
-| Skill | Safety | Clouds |
+**Orchestration**
+| Skill | Safety | What it owns |
 |---|---|---|
-| devsecops-router | read-only | aws, gcp, azure |
-| kubernetes-engineer | runs-commands | aws, gcp, azure |
-| terraform-engineer | runs-commands | aws, gcp, azure |
-| docker-engineer | writes-files | aws, gcp, azure |
-| helm-engineer | runs-commands | aws, gcp, azure |
-| argocd-gitops-engineer | runs-commands | aws, gcp, azure |
-| github-actions-engineer | writes-files | aws, gcp, azure |
-| gitlab-ci-engineer | writes-files | aws, gcp, azure |
-| aws-cloud-engineer | runs-commands | aws |
-| azure-cloud-engineer | runs-commands | azure |
-| gcp-cloud-engineer | runs-commands | gcp |
-| cloudflare-edge-engineer | writes-files | — |
-| observability-engineer | writes-files | aws, gcp, azure |
-| database-reliability-engineer | runs-commands | aws, gcp, azure |
-| finops-engineer | read-only | aws, gcp, azure |
-| security-engineer | read-only | aws, gcp, azure |
-| vulnerability-manager | read-only | aws, gcp, azure |
-| web3-engineer | read-only | aws, gcp, azure |
+| `devsecops-router` | read-only | Routes a request to the right specialist (+ reviewers) |
+
+**Workloads, IaC & containers**
+| Skill | Safety | What it owns |
+|---|---|---|
+| `kubernetes-engineer` | runs-commands | K8s workloads, manifests, live debugging (EKS/GKE/AKS/k3s) |
+| `terraform-engineer` | runs-commands | Terraform/OpenTofu/Terragrunt, plan review, state |
+| `docker-engineer` | writes-files | Dockerfiles, Compose, image size/hardening |
+| `helm-engineer` | runs-commands | Helm charts, values, rendered-manifest validation |
+| `argocd-gitops-engineer` | runs-commands | Argo CD / GitOps, sync health, drift |
+
+**CI/CD**
+| Skill | Safety | What it owns |
+|---|---|---|
+| `github-actions-engineer` | writes-files | GitHub Actions, OIDC, permissions hardening |
+| `gitlab-ci-engineer` | writes-files | GitLab CI/CD pipelines, runners |
+
+**Cloud & edge**
+| Skill | Safety | What it owns |
+|---|---|---|
+| `aws-cloud-engineer` | runs-commands | AWS IAM/VPC/EKS/RDS, CloudTrail/CloudWatch |
+| `azure-cloud-engineer` | runs-commands | Azure AKS/ACR/Entra ID/NSG/Key Vault |
+| `gcp-cloud-engineer` | runs-commands | GCP GKE/IAM/Workload Identity/VPC/Cloud SQL |
+| `cloudflare-edge-engineer` | writes-files | DNS/WAF/rate-limits/TLS/Workers, edge 5xx/429 |
+
+**Data & observability**
+| Skill | Safety | What it owns |
+|---|---|---|
+| `database-reliability-engineer` | runs-commands | Postgres/MySQL/Mongo/Redis, migrations, backups |
+| `observability-engineer` | writes-files | Prometheus/Grafana, alerts, SLOs, tracing |
+
+**Cost, security & web3**
+| Skill | Safety | What it owns |
+|---|---|---|
+| `finops-engineer` | read-only | Cloud cost analysis, right-sizing, commitments |
+| `security-engineer` | read-only | Evidence-first security review, trust boundaries |
+| `vulnerability-manager` | read-only | CVE triage (KEV/EPSS/reachability), SBOM/VEX |
+| `web3-engineer` | read-only | Smart-contract security, deploy safety, node ops |
 
 ## Adding a skill
 
