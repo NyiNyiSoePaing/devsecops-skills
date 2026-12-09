@@ -110,10 +110,20 @@ See [AGENTS.md](AGENTS.md) for the full authoring conventions.
 
 ## Roadmap
 
-- [ ] DevSecOps depth: `secrets-manager`, `security-logging`, `cloud-security-posture`, `incident-responder`
-- [ ] Populate `references/{aws,gcp,azure}.md` for the multi-cloud skills
-- [ ] Add `adapters/codex/` and `adapters/opencode/`
-- [ ] Publish as a Claude Code plugin
+**Shipped**
+- [x] 18 skills across orchestration, workloads/IaC, CI/CD, cloud (AWS/Azure/GCP + Cloudflare), data, observability, cost, security, web3
+- [x] `devsecops-router` dispatcher + `index.json` + Claude Code plugin manifest
+- [x] `install.sh` / `validate.sh` tooling + GitHub Actions CI
+
+**Next**
+- [ ] DevSecOps depth skills: `secrets-manager`, `security-logging`, `cloud-security-posture`, `incident-responder`
+- [ ] Populate `references/{aws,gcp,azure}.md` for the multi-cloud skills (terraform, kubernetes, finops)
+- [ ] `adapters/codex/` + `adapters/opencode/` (project the same skills into other tools via `index.json`)
+- [ ] Publish to a Claude Code plugin marketplace
+
+**Maybe later**
+- [ ] `_test/` eval fixtures (trigger-selection + good/bad examples per skill)
+- [ ] A stable rule-ID registry for consistent finding references
 
 ## References & acknowledgements
 
