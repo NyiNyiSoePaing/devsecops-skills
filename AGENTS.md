@@ -55,11 +55,13 @@ adapters) — `validate.sh` fails a skill that's missing from it.
 6. Keep `description` trigger-rich — it's how the skill gets selected.
 7. Put cloud-specific detail in `skills/<name>/references/{aws,gcp,azure}.md`, not duplicated in the body.
 
-## Validate & install
+## Validate, build & install
 
 ```bash
 ./scripts/validate.sh          # every skill: valid frontmatter + required sections + index sync
-./scripts/install.sh [name]    # copy skill folder(s) to ~/.claude/skills/ (all, or one)
+./scripts/build.sh             # regenerate dist/ (AGENTS.md + system-prompt bundle) — CI checks this is current
+./scripts/setup.sh             # interactive install / update / uninstall for a chosen tool
 ```
 
-After editing a skill, **re-run install** — Claude Code uses the copied skill, not this repo live.
+After editing a skill: **validate → build → commit**. Consumers pick up the change by
+re-running `./scripts/setup.sh` (Claude Code plugin) or re-copying `dist/AGENTS.md` (other tools).

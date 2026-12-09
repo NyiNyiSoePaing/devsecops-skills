@@ -13,30 +13,41 @@ Skills follow the **Agent Skills** convention: one folder per skill with a `SKIL
 
 ## Install
 
-### As a Claude Code plugin (recommended)
+### One command (any tool)
 
-This repo is a single-plugin marketplace. Register it and install all 18 skills in two commands:
+```bash
+./scripts/setup.sh
+```
 
+An interactive menu: pick your tool (Claude Code / Codex / OpenCode / Gemini CLI / Copilot /
+ChatGPT / Gemini / DeepSeek), and it **installs, updates, or uninstalls** — detecting what's
+already set up.
+
+### Or do it manually
+
+**Claude Code** (single-plugin marketplace — installs all 18 skills):
 ```bash
 claude plugin marketplace add NyiNyiSoePaing/devsecops-skills
 claude plugin install devsecops-skills@devsecops-skills
 ```
+To update, re-run `./scripts/setup.sh` → Claude Code → Update (clean remove → re-add → install,
+since older Claude Code has no `plugin update`), then restart the session.
 
-**To update** to a newer published version, run `./scripts/update.sh` (clean
-remove → re-add → install, since Claude Code has no `plugin update` command yet), then
-restart the session. Validate locally anytime with `claude plugin validate .`.
-
-### Or copy the skill folders directly
-
+**Codex / OpenCode / Gemini CLI / Copilot** (anything that reads `AGENTS.md`):
 ```bash
-./scripts/install.sh          # copy all skills into ~/.claude/skills/
-./scripts/install.sh finops-engineer   # install a single skill
-./scripts/validate.sh         # validate every skill (frontmatter + sections + index sync)
+cp dist/AGENTS.md /path/to/your/project/AGENTS.md
+```
+The tool loads it from that project root. (Regenerate `dist/` with `./scripts/build.sh` if you
+edit skills.)
+
+**ChatGPT / Gemini / DeepSeek** (chat apps / APIs):
+Paste the contents of `dist/devsecops-skills.system.md` into a **ChatGPT Custom GPT** or
+**Gemini Gem** (Instructions), or send it as the **system prompt** via API. On macOS:
+```bash
+pbcopy < dist/devsecops-skills.system.md
 ```
 
-Claude Code loads skills from `~/.claude/skills/<name>/SKILL.md`. The install script copies
-each skill folder there — **edits in this repo are not live until you re-run install**, and
-new/updated skills are picked up at the start of the next session.
+Validate the repo anytime with `./scripts/validate.sh` (and `claude plugin validate .`).
 
 ## How it works
 
@@ -72,10 +83,10 @@ devsecops-skills/
 │   └── ... (18 skills)
 ├── template/SKILL.md              # copy this to author a new skill (kept OUT of skills/ so it isn't loaded)
 ├── index.json                     # machine-readable export of all skills (for adapters)
-├── adapters/
-│   └── claude-code/               # how skills map to Claude Code
+├── dist/                          # generated: AGENTS.md + system-prompt bundle (via build.sh)
 ├── scripts/
-│   ├── install.sh                 # skills/ → ~/.claude/skills/
+│   ├── setup.sh                   # interactive install / update / uninstall for any tool
+│   ├── build.sh                   # skills/ → dist/ artifacts for other tools
 │   └── validate.sh                # validate skill folders
 ├── .claude-plugin/
 │   ├── plugin.json                # plugin manifest
@@ -134,7 +145,7 @@ devsecops-skills/
 1. `cp -R template skills/<name>` (the folder name IS the skill name).
 2. Edit `skills/<name>/SKILL.md`: frontmatter (`name` must equal the folder name, `description`, `safety-label`) + the body sections.
 3. Add an entry to `index.json`.
-4. `./scripts/validate.sh` then `./scripts/install.sh <name>`.
+4. `./scripts/validate.sh`, then `./scripts/build.sh` to refresh `dist/`, then `./scripts/setup.sh` to (re)install.
 
 See [AGENTS.md](AGENTS.md) for the full authoring conventions.
 
@@ -143,7 +154,7 @@ See [AGENTS.md](AGENTS.md) for the full authoring conventions.
 **Shipped**
 - [x] 18 skills across orchestration, workloads/IaC, CI/CD, cloud (AWS/Azure/GCP + Cloudflare), data, observability, cost, security, web3
 - [x] `devsecops-router` dispatcher + `index.json` + Claude Code plugin & marketplace manifests
-- [x] `install.sh` / `validate.sh` tooling + GitHub Actions CI
+- [x] `setup.sh` (install/update/uninstall) / `build.sh` / `validate.sh` tooling + GitHub Actions CI
 - [x] Installable as a Claude Code plugin (`claude plugin marketplace add NyiNyiSoePaing/devsecops-skills`)
 - [x] `scripts/build.sh` → `dist/` artifacts for Codex, OpenCode, Gemini CLI, ChatGPT, Gemini, DeepSeek (author once, project everywhere)
 
