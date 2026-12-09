@@ -32,13 +32,27 @@ claude plugin install devsecops-skills@devsecops-skills
 To update, re-run `./scripts/setup.sh` → Claude Code → Update (clean remove → re-add → install,
 since older Claude Code has no `plugin update`), then restart the session.
 
-**Codex** (native skills — Codex reads the *same* `SKILL.md` format, lazy-loaded):
+**Codex** (native skills — Codex reads the *same* `SKILL.md` format, lazy-loaded). Use Codex's
+built-in **skill-installer** to pull from GitHub — pass the repo, ref, and skill path:
+
 ```bash
-for d in skills/*/; do cp -R "${d%/}" ~/.codex/skills/; done
+# one skill, globally (into ~/.codex/skills/)
+python3 ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py \
+  --repo NyiNyiSoePaing/devsecops-skills --ref main --path skills/kubernetes-engineer
+
+# several skills in one call (the installer accepts multiple --path)
+python3 ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py \
+  --repo NyiNyiSoePaing/devsecops-skills --ref main \
+  --path skills/devsecops-router --path skills/kubernetes-engineer --path skills/terraform-engineer
+
+# into a project-local skills dir instead of global, with --dest
+python3 ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py \
+  --repo NyiNyiSoePaing/devsecops-skills --ref main --path skills/aws-cloud-engineer \
+  --dest /path/to/project/.agents/skills
 ```
-Or inside a Codex session, use its built-in **skill-installer** to pull from GitHub:
-`install-skill-from-github.py --repo NyiNyiSoePaing/devsecops-skills --path skills/kubernetes-engineer`.
-This is the best path for Codex — lazy-loaded like the Claude plugin, not a heavy always-on file.
+
+For all 18 at once, `./scripts/setup.sh` → Codex copies them into `~/.codex/skills/`. Either way
+they're lazy-loaded like the Claude plugin — no heavy always-on file.
 
 **OpenCode / Gemini CLI / Copilot** (anything that reads `AGENTS.md`):
 ```bash
