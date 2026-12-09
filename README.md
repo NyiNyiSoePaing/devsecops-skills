@@ -65,11 +65,14 @@ The skills are authored once in `skills/<name>/SKILL.md` and projected to other 
 
 | Artifact | For | How to use |
 |---|---|---|
-| `dist/AGENTS.md` | File-based agents — **Codex, OpenCode, Gemini CLI, Copilot** | Drop it in a project root; the tool auto-loads it |
-| `dist/devsecops-skills.system.md` | Chat apps / APIs — **ChatGPT, Gemini, DeepSeek** | Paste as a **Custom GPT** / **Gem** instruction set, or send as the **system prompt** via API |
+| `dist/AGENTS.md` | File-based agents, **project-scoped** — Codex, OpenCode, Gemini CLI, Copilot | Drop it in an infra project's root; full specialists (~15k tok, loaded only there) |
+| `dist/AGENTS.lite.md` | File-based agents, **global/always-on** — e.g. `~/.codex/AGENTS.md` | Router + one-line catalog only (~1.7k tok); cheap to keep loaded everywhere |
+| `dist/devsecops-skills.system.md` | Chat apps / APIs — **ChatGPT, Gemini, DeepSeek** | Paste as a **Custom GPT** / **Gem**, or send as the **system prompt** via API |
 
-Both bundle the router + all 18 specialists (frontmatter stripped). Re-run `./scripts/build.sh`
-after any skill change — CI fails if `dist/` is stale.
+**Full vs lite:** use the full bundle **project-scoped** (deep method, only where you do infra
+work) and the lite bundle **globally** (the router + catalog knows what's available everywhere,
+without paying for all 18 bodies every session). Re-run `./scripts/build.sh` after any skill
+change — CI fails if `dist/` is stale.
 
 ## Layout
 
