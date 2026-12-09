@@ -1,0 +1,12 @@
+{
+  "name": "devsecops-skills",
+  "version": "0.1.0",
+  "description": "Specialized DevOps / infrastructure agent skills for AWS, GCP, and Azure — FinOps, GitLab CI, vulnerability management, and more.",
+  "author": {
+    "name": "Nyi Nyi Soe Paing",
+    "email": "nyinyi.devops@gmail.com"
+  },
+  "license": "MIT",
+  "keywords": ["devops", "devsecops", "infrastructure", "finops", "gitlab-ci", "security", "kubernetes", "terraform", "aws", "gcp", "azure"],
+  "skills": "./skills"
+}
