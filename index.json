@@ -1,31 +1,19 @@
 {
   "name": "devsecops-skills",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "generated": "manual",
   "skills": [
     {
-      "name": "finops-engineer",
-      "file": "skills/finops-engineer/SKILL.md",
-      "description": "Cloud cost analysis and optimization across AWS, GCP, and Azure — right-sizing, waste detection, commitments, cost-allocation hygiene, and Kubernetes cost attribution.",
-      "safety-label": "read-only",
-      "clouds": ["aws", "gcp", "azure"]
-    },
-    {
-      "name": "gitlab-ci-engineer",
-      "file": "skills/gitlab-ci-engineer/SKILL.md",
-      "description": "Build, review, validate, and debug GitLab CI/CD — pipelines, runners, rules/includes, caching/artifacts, CI/CD variables, and OIDC to cloud.",
-      "safety-label": "writes-files",
-      "clouds": ["aws", "gcp", "azure"]
-    },
-    {
-      "name": "vulnerability-manager",
-      "file": "skills/vulnerability-manager/SKILL.md",
-      "description": "Risk-based vulnerability triage and remediation planning — CVE prioritization by KEV/EPSS/CVSS and reachability, container/dependency scanning, SBOM and VEX.",
+      "name": "devsecops-router",
+      "group": "router",
+      "file": "skills/devsecops-router/SKILL.md",
+      "description": "Entry point that routes a DevOps/DevSecOps/infra request to the right specialist skill (one primary, optional reviewers).",
       "safety-label": "read-only",
       "clouds": ["aws", "gcp", "azure"]
     },
     {
       "name": "kubernetes-engineer",
+      "group": "infrastructure",
       "file": "skills/kubernetes-engineer/SKILL.md",
       "description": "Develop, review, and troubleshoot Kubernetes workloads and manifests across EKS/GKE/AKS/k3s — pods, controllers, networking, RBAC, storage, scheduling, and live debugging.",
       "safety-label": "runs-commands",
@@ -33,6 +21,7 @@
     },
     {
       "name": "terraform-engineer",
+      "group": "infrastructure",
       "file": "skills/terraform-engineer/SKILL.md",
       "description": "Terraform/OpenTofu/Terragrunt — modules, state/backends, plan review (create/replace/destroy), drift, imports, moved blocks, and safe refactoring.",
       "safety-label": "runs-commands",
@@ -40,6 +29,7 @@
     },
     {
       "name": "docker-engineer",
+      "group": "infrastructure",
       "file": "skills/docker-engineer/SKILL.md",
       "description": "Build, review, and troubleshoot Dockerfiles, Compose, and images — multi-stage, size/caching, BuildKit, non-root hardening, and registry workflows.",
       "safety-label": "writes-files",
@@ -47,6 +37,7 @@
     },
     {
       "name": "helm-engineer",
+      "group": "infrastructure",
       "file": "skills/helm-engineer/SKILL.md",
       "description": "Develop, review, and debug Helm charts — templates, values precedence, _helpers.tpl, dependencies, rendered-manifest validation, and upgrade/rollback safety.",
       "safety-label": "runs-commands",
@@ -54,55 +45,39 @@
     },
     {
       "name": "argocd-gitops-engineer",
+      "group": "infrastructure",
       "file": "skills/argocd-gitops-engineer/SKILL.md",
       "description": "Argo CD and GitOps — Applications/ApplicationSets, app-of-apps, sync status/health, OutOfSync diagnosis, sync waves/hooks, and targetRevision/image-tag flow.",
       "safety-label": "runs-commands",
       "clouds": ["aws", "gcp", "azure"]
     },
     {
-      "name": "aws-cloud-engineer",
-      "file": "skills/aws-cloud-engineer/SKILL.md",
-      "description": "AWS operations and troubleshooting — IAM, VPC networking, EKS/ECS/RDS/Lambda/ALB/Route53, and CloudTrail/CloudWatch root-cause analysis.",
-      "safety-label": "runs-commands",
-      "clouds": ["aws"]
-    },
-    {
-      "name": "observability-engineer",
-      "file": "skills/observability-engineer/SKILL.md",
-      "description": "Observability and monitoring — Prometheus/Grafana, CloudWatch, OpenTelemetry, logs/metrics/traces, dashboards, alert tuning, and SLOs.",
-      "safety-label": "writes-files",
-      "clouds": ["aws", "gcp", "azure"]
-    },
-    {
-      "name": "devsecops-router",
-      "file": "skills/devsecops-router/SKILL.md",
-      "description": "Entry point that routes a DevOps/DevSecOps/infra request to the right specialist skill (one primary, optional reviewers).",
-      "safety-label": "read-only",
-      "clouds": ["aws", "gcp", "azure"]
-    },
-    {
       "name": "github-actions-engineer",
+      "group": "ci-cd",
       "file": "skills/github-actions-engineer/SKILL.md",
       "description": "Build, review, validate, and debug GitHub Actions — workflows, reusable/composite actions, caching, OIDC to cloud, permissions hardening, and runners.",
       "safety-label": "writes-files",
       "clouds": ["aws", "gcp", "azure"]
     },
     {
-      "name": "security-engineer",
-      "file": "skills/security-engineer/SKILL.md",
-      "description": "Evidence-grounded security review — trust-boundary analysis, authn/authz, injection/SSRF, secrets exposure, IAM over-grants, supply-chain; impact-based severity, no best-practice checklists.",
-      "safety-label": "read-only",
+      "name": "gitlab-ci-engineer",
+      "group": "ci-cd",
+      "file": "skills/gitlab-ci-engineer/SKILL.md",
+      "description": "Build, review, validate, and debug GitLab CI/CD — pipelines, runners, rules/includes, caching/artifacts, CI/CD variables, and OIDC to cloud.",
+      "safety-label": "writes-files",
       "clouds": ["aws", "gcp", "azure"]
     },
     {
-      "name": "database-reliability-engineer",
-      "file": "skills/database-reliability-engineer/SKILL.md",
-      "description": "Database reliability for PostgreSQL/MySQL/RDS/Aurora/MongoDB/Redis — slow queries, locks, connection pressure, replication lag, safe migrations, and backup/restore.",
+      "name": "aws-cloud-engineer",
+      "group": "cloud",
+      "file": "skills/aws-cloud-engineer/SKILL.md",
+      "description": "AWS operations and troubleshooting — IAM, VPC networking, EKS/ECS/RDS/Lambda/ALB/Route53, and CloudTrail/CloudWatch root-cause analysis.",
       "safety-label": "runs-commands",
-      "clouds": ["aws", "gcp", "azure"]
+      "clouds": ["aws"]
     },
     {
       "name": "azure-cloud-engineer",
+      "group": "cloud",
       "file": "skills/azure-cloud-engineer/SKILL.md",
       "description": "Azure operations — AKS, ACR, Entra ID/RBAC, VNet/NSG, Azure Database, Key Vault, and Activity Log root-cause analysis.",
       "safety-label": "runs-commands",
@@ -110,6 +85,7 @@
     },
     {
       "name": "gcp-cloud-engineer",
+      "group": "cloud",
       "file": "skills/gcp-cloud-engineer/SKILL.md",
       "description": "GCP operations — GKE, Artifact Registry, IAM/Workload Identity, VPC/firewall, Cloud SQL, Secret Manager, and Cloud Logging root-cause analysis.",
       "safety-label": "runs-commands",
@@ -117,13 +93,71 @@
     },
     {
       "name": "cloudflare-edge-engineer",
+      "group": "cloud",
       "file": "skills/cloudflare-edge-engineer/SKILL.md",
       "description": "Cloudflare edge — DNS/proxy, WAF and rate-limit rules, SSL/TLS modes, mTLS/API Shield, Workers/Pages, caching, and firewall-event analysis.",
       "safety-label": "writes-files",
       "clouds": []
     },
     {
+      "name": "database-reliability-engineer",
+      "group": "data",
+      "file": "skills/database-reliability-engineer/SKILL.md",
+      "description": "Database reliability for PostgreSQL/MySQL/RDS/Aurora/MongoDB/Redis — slow queries, locks, connection pressure, replication lag, safe migrations, and backup/restore.",
+      "safety-label": "runs-commands",
+      "clouds": ["aws", "gcp", "azure"]
+    },
+    {
+      "name": "observability-engineer",
+      "group": "data",
+      "file": "skills/observability-engineer/SKILL.md",
+      "description": "Observability and monitoring — Prometheus/Grafana, CloudWatch, OpenTelemetry, logs/metrics/traces, dashboards, alert tuning, and SLOs.",
+      "safety-label": "writes-files",
+      "clouds": ["aws", "gcp", "azure"]
+    },
+    {
+      "name": "finops-engineer",
+      "group": "cost",
+      "file": "skills/finops-engineer/SKILL.md",
+      "description": "Cloud cost analysis and optimization across AWS, GCP, and Azure — right-sizing, waste detection, commitments, cost-allocation hygiene, and Kubernetes cost attribution.",
+      "safety-label": "read-only",
+      "clouds": ["aws", "gcp", "azure"]
+    },
+    {
+      "name": "security-engineer",
+      "group": "security",
+      "file": "skills/security-engineer/SKILL.md",
+      "description": "Evidence-grounded security review — trust-boundary analysis, authn/authz, injection/SSRF, secrets exposure, IAM over-grants, supply-chain; impact-based severity, no best-practice checklists.",
+      "safety-label": "read-only",
+      "clouds": ["aws", "gcp", "azure"]
+    },
+    {
+      "name": "vulnerability-manager",
+      "group": "security",
+      "file": "skills/vulnerability-manager/SKILL.md",
+      "description": "Risk-based vulnerability triage and remediation planning — CVE prioritization by KEV/EPSS/CVSS and reachability, container/dependency scanning, SBOM and VEX.",
+      "safety-label": "read-only",
+      "clouds": ["aws", "gcp", "azure"]
+    },
+    {
+      "name": "backend-engineer",
+      "group": "developer",
+      "file": "skills/backend-engineer/SKILL.md",
+      "description": "Backend application development — REST/GraphQL API design, service architecture, data modeling/ORM, authn/authz, validation, caching, background jobs, and API testing.",
+      "safety-label": "writes-files",
+      "clouds": []
+    },
+    {
+      "name": "frontend-engineer",
+      "group": "developer",
+      "file": "skills/frontend-engineer/SKILL.md",
+      "description": "Frontend web development — components, state, data fetching, routing, forms, accessibility, and performance across React/Next.js, Vue, and Svelte.",
+      "safety-label": "writes-files",
+      "clouds": []
+    },
+    {
       "name": "web3-engineer",
+      "group": "web3",
       "file": "skills/web3-engineer/SKILL.md",
       "description": "Blockchain/web3 with a DevSecOps lens — smart-contract security review, deployment safety (testnet→mainnet, multisig+timelock), signer/key handling, gas/RPC, and node ops (EVM, Cardano).",
       "safety-label": "read-only",

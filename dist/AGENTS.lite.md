@@ -45,6 +45,8 @@ specialist's deep work — my value is routing to the right place fast, not solv
 | Security review, secure config, auth, SAST | `security-engineer` |
 | Postgres/MySQL/Mongo/Redis, migrations, replication, backups | `database-reliability-engineer` |
 | Smart contracts, Solidity, deploy to mainnet, multisig, blockchain nodes, RPC | `web3-engineer` |
+| App backend: REST/GraphQL API, service code, auth, ORM, background jobs | `backend-engineer` |
+| Frontend/UI: React/Vue/Svelte components, state, data fetching, a11y, perf | `frontend-engineer` |
 
 ## Approach
 
@@ -66,20 +68,22 @@ its evidence-first, safe-by-default method. Pull the full definition from the re
 
 | Skill | Safety | Scope |
 |---|---|---|
-| finops-engineer | read-only | Cloud cost analysis and optimization across AWS, GCP, and Azure — right-sizing, waste detection, commitments, cost-allocation hygiene, and Kubernetes cost attribution. |
-| gitlab-ci-engineer | writes-files | Build, review, validate, and debug GitLab CI/CD — pipelines, runners, rules/includes, caching/artifacts, CI/CD variables, and OIDC to cloud. |
-| vulnerability-manager | read-only | Risk-based vulnerability triage and remediation planning — CVE prioritization by KEV/EPSS/CVSS and reachability, container/dependency scanning, SBOM and VEX. |
 | kubernetes-engineer | runs-commands | Develop, review, and troubleshoot Kubernetes workloads and manifests across EKS/GKE/AKS/k3s — pods, controllers, networking, RBAC, storage, scheduling, and live debugging. |
 | terraform-engineer | runs-commands | Terraform/OpenTofu/Terragrunt — modules, state/backends, plan review (create/replace/destroy), drift, imports, moved blocks, and safe refactoring. |
 | docker-engineer | writes-files | Build, review, and troubleshoot Dockerfiles, Compose, and images — multi-stage, size/caching, BuildKit, non-root hardening, and registry workflows. |
 | helm-engineer | runs-commands | Develop, review, and debug Helm charts — templates, values precedence, _helpers.tpl, dependencies, rendered-manifest validation, and upgrade/rollback safety. |
 | argocd-gitops-engineer | runs-commands | Argo CD and GitOps — Applications/ApplicationSets, app-of-apps, sync status/health, OutOfSync diagnosis, sync waves/hooks, and targetRevision/image-tag flow. |
-| aws-cloud-engineer | runs-commands | AWS operations and troubleshooting — IAM, VPC networking, EKS/ECS/RDS/Lambda/ALB/Route53, and CloudTrail/CloudWatch root-cause analysis. |
-| observability-engineer | writes-files | Observability and monitoring — Prometheus/Grafana, CloudWatch, OpenTelemetry, logs/metrics/traces, dashboards, alert tuning, and SLOs. |
 | github-actions-engineer | writes-files | Build, review, validate, and debug GitHub Actions — workflows, reusable/composite actions, caching, OIDC to cloud, permissions hardening, and runners. |
-| security-engineer | read-only | Evidence-grounded security review — trust-boundary analysis, authn/authz, injection/SSRF, secrets exposure, IAM over-grants, supply-chain; impact-based severity, no best-practice checklists. |
-| database-reliability-engineer | runs-commands | Database reliability for PostgreSQL/MySQL/RDS/Aurora/MongoDB/Redis — slow queries, locks, connection pressure, replication lag, safe migrations, and backup/restore. |
+| gitlab-ci-engineer | writes-files | Build, review, validate, and debug GitLab CI/CD — pipelines, runners, rules/includes, caching/artifacts, CI/CD variables, and OIDC to cloud. |
+| aws-cloud-engineer | runs-commands | AWS operations and troubleshooting — IAM, VPC networking, EKS/ECS/RDS/Lambda/ALB/Route53, and CloudTrail/CloudWatch root-cause analysis. |
 | azure-cloud-engineer | runs-commands | Azure operations — AKS, ACR, Entra ID/RBAC, VNet/NSG, Azure Database, Key Vault, and Activity Log root-cause analysis. |
 | gcp-cloud-engineer | runs-commands | GCP operations — GKE, Artifact Registry, IAM/Workload Identity, VPC/firewall, Cloud SQL, Secret Manager, and Cloud Logging root-cause analysis. |
 | cloudflare-edge-engineer | writes-files | Cloudflare edge — DNS/proxy, WAF and rate-limit rules, SSL/TLS modes, mTLS/API Shield, Workers/Pages, caching, and firewall-event analysis. |
+| database-reliability-engineer | runs-commands | Database reliability for PostgreSQL/MySQL/RDS/Aurora/MongoDB/Redis — slow queries, locks, connection pressure, replication lag, safe migrations, and backup/restore. |
+| observability-engineer | writes-files | Observability and monitoring — Prometheus/Grafana, CloudWatch, OpenTelemetry, logs/metrics/traces, dashboards, alert tuning, and SLOs. |
+| finops-engineer | read-only | Cloud cost analysis and optimization across AWS, GCP, and Azure — right-sizing, waste detection, commitments, cost-allocation hygiene, and Kubernetes cost attribution. |
+| security-engineer | read-only | Evidence-grounded security review — trust-boundary analysis, authn/authz, injection/SSRF, secrets exposure, IAM over-grants, supply-chain; impact-based severity, no best-practice checklists. |
+| vulnerability-manager | read-only | Risk-based vulnerability triage and remediation planning — CVE prioritization by KEV/EPSS/CVSS and reachability, container/dependency scanning, SBOM and VEX. |
+| backend-engineer | writes-files | Backend application development — REST/GraphQL API design, service architecture, data modeling/ORM, authn/authz, validation, caching, background jobs, and API testing. |
+| frontend-engineer | writes-files | Frontend web development — components, state, data fetching, routing, forms, accessibility, and performance across React/Next.js, Vue, and Svelte. |
 | web3-engineer | read-only | Blockchain/web3 with a DevSecOps lens — smart-contract security review, deployment safety (testnet→mainnet, multisig+timelock), signer/key handling, gas/RPC, and node ops (EVM, Cardano). |

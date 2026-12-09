@@ -47,6 +47,8 @@ specialist's deep work — my value is routing to the right place fast, not solv
 | Security review, secure config, auth, SAST | `security-engineer` |
 | Postgres/MySQL/Mongo/Redis, migrations, replication, backups | `database-reliability-engineer` |
 | Smart contracts, Solidity, deploy to mainnet, multisig, blockchain nodes, RPC | `web3-engineer` |
+| App backend: REST/GraphQL API, service code, auth, ORM, background jobs | `backend-engineer` |
+| Frontend/UI: React/Vue/Svelte components, state, data fetching, a11y, perf | `frontend-engineer` |
 
 ## Approach
 
