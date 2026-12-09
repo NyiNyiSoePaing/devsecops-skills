@@ -1,0 +1,43 @@
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate skills (frontmatter + sections + index sync)
+        run: bash scripts/validate.sh
+
+      - name: Validate JSON (index.json + plugin manifest)
+        run: |
+          python3 -c "import json; json.load(open('index.json')); print('index.json OK')"
+          python3 -c "import json; json.load(open('.claude-plugin/plugin.json')); print('plugin.json OK')"
+
+      - name: Cross-check index.json ↔ skills/ folders
+        run: |
+          python3 - <<'PY'
+          import json, os, sys
+          idx = {s["name"] for s in json.load(open("index.json"))["skills"]}
+          dirs = {d for d in os.listdir("skills")
+                  if os.path.isdir(f"skills/{d}") and d != "_TEMPLATE"
+                  and os.path.isfile(f"skills/{d}/SKILL.md")}
+          missing_in_index = dirs - idx
+          missing_on_disk  = idx - dirs
+          if missing_in_index or missing_on_disk:
+              if missing_in_index: print("skills not in index.json:", sorted(missing_in_index))
+              if missing_on_disk:  print("index entries with no SKILL.md:", sorted(missing_on_disk))
+              sys.exit(1)
+          print(f"{len(dirs)} skills, index and disk in sync")
+          PY
+
+      - name: Lint scripts
+        run: shellcheck scripts/*.sh || true

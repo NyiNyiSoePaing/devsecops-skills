@@ -8,7 +8,7 @@ for the stacks I actually run (AWS, GCP/GKE, Azure/AKS, Helm, ArgoCD, Cloudflare
 Skills follow the **Agent Skills** convention: one folder per skill with a `SKILL.md`
 (and optional `references/` for cloud-specific detail).
 
-> Original work. Not a fork. Licensed MIT.
+![validate](https://github.com/NyiNyiSoePaing/devsecops-skills/actions/workflows/validate.yml/badge.svg)
 
 ## Install (Claude Code)
 
