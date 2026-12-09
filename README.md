@@ -22,8 +22,9 @@ claude plugin marketplace add NyiNyiSoePaing/devsecops-skills
 claude plugin install devsecops-skills@devsecops-skills
 ```
 
-Updates flow automatically when you pull a new version. (Validate locally with
-`claude plugin validate .`.)
+**To update** to a newer published version, run `./scripts/update.sh` (clean
+remove → re-add → install, since Claude Code has no `plugin update` command yet), then
+restart the session. Validate locally anytime with `claude plugin validate .`.
 
 ### Or copy the skill folders directly
 
