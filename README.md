@@ -70,7 +70,7 @@ confirms before anything destructive. Start with `devsecops-router` when unsure.
 ## Add a skill
 
 `cp -R template skills/<name>` → edit its `SKILL.md` (folder name = `name`) → add to
-`index.json` → `./scripts/validate.sh && ./scripts/build.sh`. See [AGENTS.md](AGENTS.md).
+`index.json` → `./scripts/validate.sh && ./scripts/build.sh`. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ---
 

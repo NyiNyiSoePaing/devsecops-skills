@@ -1,4 +1,4 @@
-# AGENTS.md — authoring & maintenance rules for devsecops-skills
+# Contributing — authoring & maintenance rules for devsecops-skills
 
 Guidance for any AI agent (or me) editing this repo.
 
