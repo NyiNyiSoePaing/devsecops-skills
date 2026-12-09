@@ -19,9 +19,8 @@ Skills follow the **Agent Skills** convention: one folder per skill with a `SKIL
 ./scripts/setup.sh
 ```
 
-An interactive menu: pick your tool (Claude Code / Codex / OpenCode / Gemini CLI / Copilot /
-ChatGPT / Gemini / DeepSeek), and it **installs, updates, or uninstalls** — detecting what's
-already set up.
+An interactive menu: pick your tool (Claude Code / Codex / OpenCode / Gemini CLI / Copilot),
+and it **installs, updates, or uninstalls** — detecting what's already set up.
 
 ### Or do it manually
 
@@ -48,13 +47,6 @@ cp dist/AGENTS.lite.md ~/.<tool>/AGENTS.md           # global (router + catalog,
 ```
 Regenerate `dist/` with `./scripts/build.sh` if you edit skills.
 
-**ChatGPT / Gemini / DeepSeek** (chat apps / APIs):
-Paste the contents of `dist/devsecops-skills.system.md` into a **ChatGPT Custom GPT** or
-**Gemini Gem** (Instructions), or send it as the **system prompt** via API. On macOS:
-```bash
-pbcopy < dist/devsecops-skills.system.md
-```
-
 Validate the repo anytime with `./scripts/validate.sh` (and `claude plugin validate .`).
 
 ## How it works
@@ -68,14 +60,13 @@ the right specialist (plus reviewers for cross-cutting work).
 
 ## Use with other AI tools
 
-The skills are authored once in `skills/<name>/SKILL.md` and projected to other tools with
-`./scripts/build.sh`, which writes two artifacts to `dist/`:
+**Claude Code** and **Codex** load the `skills/<name>/SKILL.md` folders **natively** (lazy-loaded).
+For tools that only read `AGENTS.md`, `./scripts/build.sh` projects the skills into `dist/`:
 
 | Artifact | For | How to use |
 |---|---|---|
-| `dist/AGENTS.md` | File-based agents, **project-scoped** — Codex, OpenCode, Gemini CLI, Copilot | Drop it in an infra project's root; full specialists (~15k tok, loaded only there) |
-| `dist/AGENTS.lite.md` | File-based agents, **global/always-on** — e.g. `~/.codex/AGENTS.md` | Router + one-line catalog only (~1.7k tok); cheap to keep loaded everywhere |
-| `dist/devsecops-skills.system.md` | Chat apps / APIs — **ChatGPT, Gemini, DeepSeek** | Paste as a **Custom GPT** / **Gem**, or send as the **system prompt** via API |
+| `dist/AGENTS.md` | **project-scoped** — OpenCode, Gemini CLI, Copilot | Drop it in an infra project's root; full specialists (~15k tok, loaded only there) |
+| `dist/AGENTS.lite.md` | **global/always-on** — e.g. a tool's `~/.<tool>/AGENTS.md` | Router + one-line catalog only (~1.7k tok); cheap to keep loaded everywhere |
 
 **Full vs lite:** use the full bundle **project-scoped** (deep method, only where you do infra
 work) and the lite bundle **globally** (the router + catalog knows what's available everywhere,
@@ -94,7 +85,7 @@ devsecops-skills/
 │   └── ... (18 skills)
 ├── template/SKILL.md              # copy this to author a new skill (kept OUT of skills/ so it isn't loaded)
 ├── index.json                     # machine-readable export of all skills (for adapters)
-├── dist/                          # generated: AGENTS.md + system-prompt bundle (via build.sh)
+├── dist/                          # generated: AGENTS.md + AGENTS.lite.md (via build.sh)
 ├── scripts/
 │   ├── setup.sh                   # interactive install / update / uninstall for any tool
 │   ├── build.sh                   # skills/ → dist/ artifacts for other tools
@@ -167,7 +158,7 @@ See [AGENTS.md](AGENTS.md) for the full authoring conventions.
 - [x] `devsecops-router` dispatcher + `index.json` + Claude Code plugin & marketplace manifests
 - [x] `setup.sh` (install/update/uninstall) / `build.sh` / `validate.sh` tooling + GitHub Actions CI
 - [x] Installable as a Claude Code plugin (`claude plugin marketplace add NyiNyiSoePaing/devsecops-skills`)
-- [x] `scripts/build.sh` → `dist/` artifacts for Codex, OpenCode, Gemini CLI, ChatGPT, Gemini, DeepSeek (author once, project everywhere)
+- [x] Native skills in **Claude Code** (plugin) + **Codex** (`~/.codex/skills/`); `AGENTS.md` artifacts for OpenCode / Gemini CLI / Copilot
 
 **Next**
 - [ ] DevSecOps depth skills: `secrets-manager`, `security-logging`, `cloud-security-posture`, `incident-responder`

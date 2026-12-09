@@ -64,29 +64,15 @@ setup_agents_md() {
   echo "  (For a cheap always-on global file, copy dist/AGENTS.lite.md instead.)"
 }
 
-# ---- Chat apps / APIs ----
-setup_chat_bundle() {
-  local src="$REPO_DIR/dist/devsecops-skills.system.md"
-  [ -f "$src" ] || { echo "error: $src missing — run ./scripts/build.sh first."; return 1; }
-  echo "Paste this file into a ChatGPT Custom GPT / Gemini Gem (Instructions), or send it as the"
-  echo "system prompt via API (ChatGPT / Gemini / DeepSeek):"
-  echo "  $src"
-  if command -v pbcopy >/dev/null 2>&1; then
-    ask "Copy it to your clipboard now? [y/N]: "
-    case "$REPLY" in y|Y) pbcopy < "$src"; echo "✔ Copied to clipboard." ;; esac
-  fi
-}
-
 uninstall() {
   cat <<'U'
 Uninstall from which tool?
   1) Claude Code                 (remove the plugin + marketplace)
   2) Codex                       (remove our skills from ~/.codex/skills/)
   3) OpenCode / Gemini CLI / Copilot   (delete AGENTS.md from a project)
-  4) ChatGPT / Gemini / DeepSeek (how to remove the Custom GPT / Gem)
   q) Back
 U
-  ask "Choice [1/2/3/4/q]: "
+  ask "Choice [1/2/3/q]: "
   case "$REPLY" in
     1)
       command -v claude >/dev/null 2>&1 || { echo "error: claude CLI not found."; return 1; }
@@ -104,9 +90,6 @@ U
         ask "Delete $dest? [y/N]: "
         case "$REPLY" in y|Y) rm -f "$dest"; echo "✔ Deleted $dest." ;; *) echo "No changes." ;; esac
       else echo "No AGENTS.md there — nothing to remove."; fi ;;
-    4)
-      echo "Nothing stored locally — remove it in the app: ChatGPT (delete the Custom GPT),"
-      echo "Gemini (delete the Gem), DeepSeek/API (stop sending the system prompt)." ;;
     *) : ;;
   esac
 }
@@ -118,18 +101,16 @@ Which AI tool do you want to set up?
   1) Claude Code                       (plugin: install or update)
   2) Codex                             (native skills → ~/.codex/skills/, lazy-loaded)
   3) OpenCode / Gemini CLI / Copilot   (drop AGENTS.md into a project)
-  4) ChatGPT / Gemini / DeepSeek       (system-prompt bundle to paste)
-  5) Uninstall                         (remove from a tool)
+  4) Uninstall                         (remove from a tool)
   q) Quit
 BANNER
 
-ask "Choice [1/2/3/4/5/q]: "
+ask "Choice [1/2/3/4/q]: "
 case "$REPLY" in
   1) setup_claude ;;
   2) setup_codex ;;
   3) setup_agents_md ;;
-  4) setup_chat_bundle ;;
-  5) uninstall ;;
+  4) uninstall ;;
   q|Q|"") echo "Bye." ;;
   *) echo "Unknown choice: $REPLY"; exit 1 ;;
 esac
