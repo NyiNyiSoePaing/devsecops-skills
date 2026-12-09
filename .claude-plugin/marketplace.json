@@ -1,0 +1,14 @@
+{
+  "name": "devsecops-skills",
+  "description": "NyiNyiSoePaing's DevSecOps agent skills marketplace.",
+  "owner": {
+    "name": "NyiNyiSoePaing"
+  },
+  "plugins": [
+    {
+      "name": "devsecops-skills",
+      "source": "./",
+      "description": "18 DevSecOps agent skills across orchestration, workloads/IaC, CI/CD, AWS/Azure/GCP + Cloudflare edge, data, observability, cost, security, and web3 — with a router that dispatches to the right specialist."
+    }
+  ]
+}

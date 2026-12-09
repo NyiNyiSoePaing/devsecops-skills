@@ -11,12 +11,26 @@ Skills follow the **Agent Skills** convention: one folder per skill with a `SKIL
 
 ![validate](https://github.com/NyiNyiSoePaing/devsecops-skills/actions/workflows/validate.yml/badge.svg)
 
-## Install (Claude Code)
+## Install
+
+### As a Claude Code plugin (recommended)
+
+This repo is a single-plugin marketplace. Register it and install all 18 skills in two commands:
+
+```bash
+claude plugin marketplace add NyiNyiSoePaing/devsecops-skills
+claude plugin install devsecops-skills@devsecops-skills
+```
+
+Updates flow automatically when you pull a new version. (Validate locally with
+`claude plugin validate .`.)
+
+### Or copy the skill folders directly
 
 ```bash
 ./scripts/install.sh          # copy all skills into ~/.claude/skills/
 ./scripts/install.sh finops-engineer   # install a single skill
-./scripts/validate.sh         # validate every skill (frontmatter + required sections + index sync)
+./scripts/validate.sh         # validate every skill (frontmatter + sections + index sync)
 ```
 
 Claude Code loads skills from `~/.claude/skills/<name>/SKILL.md`. The install script copies
@@ -112,14 +126,15 @@ See [AGENTS.md](AGENTS.md) for the full authoring conventions.
 
 **Shipped**
 - [x] 18 skills across orchestration, workloads/IaC, CI/CD, cloud (AWS/Azure/GCP + Cloudflare), data, observability, cost, security, web3
-- [x] `devsecops-router` dispatcher + `index.json` + Claude Code plugin manifest
+- [x] `devsecops-router` dispatcher + `index.json` + Claude Code plugin & marketplace manifests
 - [x] `install.sh` / `validate.sh` tooling + GitHub Actions CI
+- [x] Installable as a Claude Code plugin (`claude plugin marketplace add NyiNyiSoePaing/devsecops-skills`)
 
 **Next**
 - [ ] DevSecOps depth skills: `secrets-manager`, `security-logging`, `cloud-security-posture`, `incident-responder`
 - [ ] Populate `references/{aws,gcp,azure}.md` for the multi-cloud skills (terraform, kubernetes, finops)
 - [ ] `adapters/codex/` + `adapters/opencode/` (project the same skills into other tools via `index.json`)
-- [ ] Publish to a Claude Code plugin marketplace
+- [ ] Submit to Anthropic's official plugin directory
 
 **Maybe later**
 - [ ] `_test/` eval fixtures (trigger-selection + good/bad examples per skill)
