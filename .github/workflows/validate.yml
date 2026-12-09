@@ -39,5 +39,15 @@ jobs:
           print(f"{len(dirs)} skills, index and disk in sync")
           PY
 
+      - name: dist/ artifacts are up to date
+        run: |
+          bash scripts/build.sh
+          if ! git diff --quiet -- dist/; then
+            echo "dist/ is stale — run ./scripts/build.sh and commit the result:"
+            git diff --stat -- dist/
+            exit 1
+          fi
+          echo "dist/ in sync with skills/"
+
       - name: Lint scripts
         run: shellcheck scripts/*.sh || true

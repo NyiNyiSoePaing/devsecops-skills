@@ -47,6 +47,19 @@ the blast radius, and confirm before anything destructive or outward-facing.** F
 or cross-domain requests, start with **`devsecops-router`** — it reads the task and routes to
 the right specialist (plus reviewers for cross-cutting work).
 
+## Use with other AI tools
+
+The skills are authored once in `skills/<name>/SKILL.md` and projected to other tools with
+`./scripts/build.sh`, which writes two artifacts to `dist/`:
+
+| Artifact | For | How to use |
+|---|---|---|
+| `dist/AGENTS.md` | File-based agents — **Codex, OpenCode, Gemini CLI, Copilot** | Drop it in a project root; the tool auto-loads it |
+| `dist/devsecops-skills.system.md` | Chat apps / APIs — **ChatGPT, Gemini, DeepSeek** | Paste as a **Custom GPT** / **Gem** instruction set, or send as the **system prompt** via API |
+
+Both bundle the router + all 18 specialists (frontmatter stripped). Re-run `./scripts/build.sh`
+after any skill change — CI fails if `dist/` is stale.
+
 ## Layout
 
 ```
@@ -132,12 +145,12 @@ See [AGENTS.md](AGENTS.md) for the full authoring conventions.
 - [x] `devsecops-router` dispatcher + `index.json` + Claude Code plugin & marketplace manifests
 - [x] `install.sh` / `validate.sh` tooling + GitHub Actions CI
 - [x] Installable as a Claude Code plugin (`claude plugin marketplace add NyiNyiSoePaing/devsecops-skills`)
+- [x] `scripts/build.sh` → `dist/` artifacts for Codex, OpenCode, Gemini CLI, ChatGPT, Gemini, DeepSeek (author once, project everywhere)
 
 **Next**
 - [ ] DevSecOps depth skills: `secrets-manager`, `security-logging`, `cloud-security-posture`, `incident-responder`
 - [ ] Populate `references/{aws,gcp,azure}.md` for the multi-cloud skills (terraform, kubernetes, finops)
-- [ ] `adapters/codex/` + `adapters/opencode/` (project the same skills into other tools via `index.json`)
-- [ ] Submit to Anthropic's official plugin directory
+- [ ] Submit to Anthropic's official plugin directory (optional — self-hosted marketplace already works)
 
 **Maybe later**
 - [ ] `_test/` eval fixtures (trigger-selection + good/bad examples per skill)
