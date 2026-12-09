@@ -6,7 +6,7 @@ set -uo pipefail
 REPO_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 SKILLS_DIR="$REPO_DIR/skills"
 MARKETPLACE="devsecops-skills"
-REPO="NyiNyiSoePaing/DevSecOps"
+REPO="NyiNyiSoePaing/devsecops-skills"
 PLUGIN="devsecops-skills@devsecops-skills"
 CODEX_SKILLS="${CODEX_HOME:-$HOME/.codex}/skills"
 
