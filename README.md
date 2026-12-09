@@ -5,7 +5,7 @@ CI/CD, cloud (AWS/Azure/GCP), Cloudflare, databases, FinOps, security, web3, and
 dev — with a `devsecops-router` that dispatches to the right one. Each skill is a
 `skills/<name>/SKILL.md` folder (Agent Skills format).
 
-![validate](https://github.com/NyiNyiSoePaing/devsecops-skills/actions/workflows/validate.yml/badge.svg)
+![validate](https://github.com/NyiNyiSoePaing/DevSecOps/actions/workflows/validate.yml/badge.svg)
 
 ## Install
 
@@ -19,7 +19,7 @@ Or manually:
 
 **Claude Code**
 ```bash
-claude plugin marketplace add NyiNyiSoePaing/devsecops-skills
+claude plugin marketplace add NyiNyiSoePaing/DevSecOps
 claude plugin install devsecops-skills@devsecops-skills
 ```
 
@@ -27,7 +27,7 @@ claude plugin install devsecops-skills@devsecops-skills
 (`--dest DIR` for project-local instead of global):
 ```bash
 python3 ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py \
-  --repo NyiNyiSoePaing/devsecops-skills --ref main \
+  --repo NyiNyiSoePaing/DevSecOps --ref main \
   --path skills/devsecops-router skills/kubernetes-engineer skills/terraform-engineer
 ```
 For all 18 at once: `./scripts/setup.sh` → Codex.
